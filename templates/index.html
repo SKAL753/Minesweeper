@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sv">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,55 +8,44 @@
 </head>
 
 <body>
-    <main class="game-container">
+    <main class="game">
 
         <header class="header">
-            <div class="title-section">
-                <span class="subtitle">CLASSIC GAME</span>
-                <h1>Minesweeper</h1>
-                <p>Find the mines. Stay alive.</p>
-            </div>
-
-            <div class="game-status">
-                <span class="status-indicator"></span>
-                <span>Ready to play</span>
-            </div>
+            <h1>Minesweeper</h1>
+            <p>Find all 16 mines without opening one.</p>
         </header>
 
-        <section class="game-panel">
+        <section class="panel">
 
-            <div class="game-info">
-                <div class="info-card">
-                    <span class="info-label">MINES</span>
-                    <span class="info-value" id="mine-count">016</span>
+            <div class="topbar">
+                <div class="counter">
+                    <span class="counter-label">Mines left</span>
+                    <span class="counter-value" id="mine-count">016</span>
                 </div>
 
-                <button class="restart-button" id="restart-button">
+                <button class="restart-button" id="restart-button" aria-label="Restart game">
                     ↻
                 </button>
 
-                <div class="info-card">
-                    <span class="info-label">TIME</span>
-                    <span class="info-value" id="timer">000</span>
+                <div class="counter counter-right">
+                    <span class="counter-label">Time</span>
+                    <span class="counter-value" id="timer">000</span>
                 </div>
             </div>
 
-            <div class="board-container">
-                <div class="board" id="game-board">
-                    <!-- Spelplanen genereras av JavaScript -->
-                </div>
+            <button class="flag-button" id="flag-button" aria-pressed="false">
+                Flag mode
+            </button>
+
+            <div class="board" id="game-board">
+                <!-- Spelplanen genereras av JavaScript -->
             </div>
 
-            <div class="game-message" id="game-message">
+            <p class="message" id="game-message" aria-live="polite">
                 Good luck!
-            </div>
+            </p>
 
         </section>
-
-        <footer class="footer">
-            <span>MINESWEEPER</span>
-            <span>9 × 9 GRID · 16 MINES</span>
-        </footer>
 
     </main>
 

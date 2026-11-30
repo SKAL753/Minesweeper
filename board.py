@@ -84,4 +84,20 @@ class Board:
                     continue
 
                 if (0 <= row + row_offset < self.size and 0 <= column + column_offset < self.size):
-                        self.cell_reveal_algorithm((row + row_offset, column + column_offset))           
+                        self.cell_reveal_algorithm((row + row_offset, column + column_offset))  
+
+    def get_board_state(self):
+        output_grid = []
+        for row in self.grid:
+            output_row = []
+            for cell in row:
+                output_row.append({
+                    "revealed": cell.is_revealed,
+                    "flagged": cell.is_flagged,
+                    "mine": (cell.is_mine if cell.is_revealed else False),
+                    "number": cell.neighboring_mines,
+                })
+            output_grid.append(output_row)
+        return output_grid
+
+

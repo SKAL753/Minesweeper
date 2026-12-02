@@ -4,7 +4,7 @@ from game import Game
 app = Flask(__name__)
 
 game = Game()
-game.setup_board()
+
 
 def build_state():
     return {
@@ -25,7 +25,6 @@ def test():
 def new_game():
     global game
     game = Game()
-    game.setup_board()
     return jsonify(build_state())
 
 @app.route("/api/move", methods=["POST"])

@@ -9,25 +9,31 @@ class Game:
     def __init__(self):
         self.board = Board(SIZE, MINE_COUNT)
         self.is_running = True
+        self.first_move = True
 
     def game_sequence(self) -> bool:
         while self.is_running:
             selected_coordinates = ui.get_input("\nSkriv in två koordinater av formen: 12 | 1 2 | 1,2\n> ", SIZE)
             selected_action = ui.get_input("\nVill du flagga [f] eller avslöja [r]\n> ", SIZE, "action")
-            if selected_action == "f":
-                self.board.toggle_flagged(selected_coordinates)
-            elif selected_action == "r":
-                self.reveal_selected_cell(selected_coordinates)
-            ui.print_grid(self.board)
-            
-            if self.check_win():
-                return True
-        return False
+            row, column = selected_coordinates
+            self.make_move(row, column, selected_action == "f")
+    
+        return self.check_win()
 
     def make_move(self, row: int, column: int, flag: bool) -> None:
         if not self.is_running:
             return
         coordinates = (row, column)
+        if self.first_move and not flag:
+            safe = {
+                    (r, c) 
+                    for r in range(row - 1, row + 2) 
+                    for c in range(column - 1, column + 2) 
+                    if 0 <= r < SIZE and 0 <= c < SIZE
+                }
+            self.board.add_mines(safe)
+            self.board.count_adjacent_mines()
+            self.first_move = False
         if flag:
             self.board.toggle_flagged(coordinates)
         else:
@@ -47,8 +53,6 @@ class Game:
         count = sum(cell.is_flagged for row in self.board.grid for cell in row)
         return MINE_COUNT - count
 
-
-
     def reveal_selected_cell(self, coordinates: tuple[int, int]) -> None:
         row, column = coordinates
         cell = self.board.grid[row][column]
@@ -63,12 +67,7 @@ class Game:
 
         self.board.cell_reveal_algorithm(coordinates)
 
-    def setup_board(self) -> None:
-        self.board.add_mines()
-        self.board.count_adjacent_mines()
-
     def start(self) -> None:
-        self.setup_board()
         ui.print_grid(self.board)
         if self.game_sequence():
             self.end_game_win()

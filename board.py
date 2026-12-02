@@ -17,13 +17,13 @@ class Board:
             grid.append(row)
         return grid
 
-    def create_mine_positions(self) -> list[tuple[int, int]]:
-        positions = [(i, j) for i in range(self.size) for j in range(self.size)]
+    def create_mine_positions(self, safe_cells: set[tuple[int, int]]) -> list[tuple[int, int]]:
+        positions = [(i, j) for i in range(self.size) for j in range(self.size) if (i, j) not in safe_cells]
         mine_positions = random.sample(positions, self.number_of_mines)
         return mine_positions
     
-    def add_mines(self) -> None:
-        mine_positions = self.create_mine_positions()
+    def add_mines(self, safe_cells: set[tuple[int, int]]) -> None:
+        mine_positions = self.create_mine_positions(safe_cells)
         for row, col in mine_positions:
             self.grid[row][col].is_mine = True
     

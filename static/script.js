@@ -3,6 +3,9 @@ const LONG_PRESS_MS = 400;
  
 let flagMode = false;
 let state = null;
+let seconds = 0;
+let timerId = null;
+
  
 // Långtryck
 let pressTimer = null;
@@ -15,7 +18,7 @@ const mineCount = document.querySelector("#mine-count");
 const timer = document.querySelector("#timer");
 const message = document.querySelector("#game-message");
  
-/* ---------- API-lager: byt ut mot fetch till Flask senare ---------- */
+/* ---------- API-lager ---------- */
  
 async function apiNewGame() {
     const r = await fetch("/api/new");
@@ -72,7 +75,6 @@ function render() {
     });
  
     mineCount.textContent = String(state.mines_left).padStart(3, "0");
-    timer.textContent = String(state.time).padStart(3, "0");
  
     const messages = {
         playing: "Good luck!",
@@ -86,7 +88,15 @@ function render() {
  
 async function handleMove(row, column, flag) {
     if (state.status !== "playing") return;
+
+    if (timerId === null && !flag) startTimer();
+
     state = await apiMove(row, column, flag);
+
+    if (state.status !== "playing") {
+        clearInterval(timerId);
+    }
+
     render();
 }
  
@@ -103,7 +113,13 @@ function cancelPress() {
     clearTimeout(pressTimer);
     pressTimer = null;
 }
- 
+
+function startTimer() {
+    timerId = setInterval(() => {
+        seconds++;
+        timer.textContent = String(seconds).padStart(3, "0");
+    }, 1000);
+}
 /* ---------- Events ---------- */
  
 // Håll ner musen (eller fingret) på en ruta för att flagga den
@@ -165,6 +181,10 @@ async function startGame() {
     flagMode = false;
     flagButton.classList.remove("active");
     flagButton.setAttribute("aria-pressed", false);
+    clearInterval(timerId);
+    timerId = null
+    seconds = 0;
+    timer.textContent = "000";
     state = await apiNewGame();
     createBoard();
     render();

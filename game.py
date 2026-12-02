@@ -24,6 +24,31 @@ class Game:
                 return True
         return False
 
+    def make_move(self, row: int, column: int, flag: bool) -> None:
+        if not self.is_running:
+            return
+        coordinates = (row, column)
+        if flag:
+            self.board.toggle_flagged(coordinates)
+        else:
+            self.reveal_selected_cell(coordinates)
+
+        if self.check_win():
+            self.is_running = False
+
+    def get_status(self) -> str:
+        if self.check_win():
+            return "won"
+        if self.is_running:
+            return "playing"
+        return "lost"
+
+    def get_mines_left(self) -> int:
+        count = sum(cell.is_flagged for row in self.board.grid for cell in row)
+        return MINE_COUNT - count
+
+
+
     def reveal_selected_cell(self, coordinates: tuple[int, int]) -> None:
         row, column = coordinates
         cell = self.board.grid[row][column]

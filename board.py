@@ -95,7 +95,7 @@ class Board:
                     "revealed": cell.is_revealed,
                     "flagged": cell.is_flagged,
                     "mine": (cell.is_mine if cell.is_revealed else False),
-                    "number": cell.neighboring_mines,
+                    "number": (cell.neighboring_mines if cell.is_revealed else 0),
                 })
             output_grid.append(output_row)
         return output_grid

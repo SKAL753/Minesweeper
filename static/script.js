@@ -18,27 +18,17 @@ const message = document.querySelector("#game-message");
 /* ---------- API-lager: byt ut mot fetch till Flask senare ---------- */
  
 async function apiNewGame() {
-    // senare: const r = await fetch("/api/new"); return r.json();
-    const board = Array.from({ length: SIZE }, () =>
-        Array.from({ length: SIZE }, () => ({
-            revealed: false, flagged: false, mine: false, number: 0
-        }))
-    );
-    return { board, mines_left: 16, status: "playing", time: 0 };
+    const r = await fetch("/api/new");
+    return r.json();
 }
  
 async function apiMove(row, column, flag) {
-    // senare:
-    // const r = await fetch("/api/move", {
-    //     method: "POST",
-    //     headers: { "Content-Type": "application/json" },
-    //     body: JSON.stringify({ row, column, flag })
-    // });
-    // return r.json();
-    const cell = state.board[row][column];
-    if (flag) cell.flagged = !cell.flagged;
-    else if (!cell.flagged) cell.revealed = true;
-    return state;
+    const r = await fetch("/api/move", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ row, column, flag })
+    });
+    return r.json();
 }
  
 /* ---------- Rendering ---------- */

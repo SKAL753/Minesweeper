@@ -1,14 +1,15 @@
 def neighbors(row: int, column: int, size: int) -> list[tuple[int, int]]:
     return [
-        (r, c) 
+        (r, c)
         for r in range(row - 1, row + 2)
-        for c in range(column -1, column + 2)
-        if (r, c) != (row, column) 
+        for c in range(column - 1, column + 2)
+        if (r, c) != (row, column)
         if 0 <= r < size and 0 <= c < size
     ]
 
+
 def hidden_and_flagged(state, row, column) -> tuple[list, list]:
-    hidden = [] 
+    hidden = []
     flagged = []
 
     for cell in neighbors(row, column, len(state)):
@@ -20,6 +21,7 @@ def hidden_and_flagged(state, row, column) -> tuple[list, list]:
         else:
             hidden.append(cell)
     return (hidden, flagged)
+
 
 def find_moves(state) -> tuple[set, set]:
     mines = set()
@@ -33,6 +35,7 @@ def find_moves(state) -> tuple[set, set]:
                 elif cell["number"] == len(flagged):
                     safe.update(hidden)
     return mines, safe
+
 
 def solve(game) -> str:
     while True:
@@ -48,16 +51,20 @@ def solve(game) -> str:
             break
     return game.get_status()
 
+
 def find_cell(state):
     for r, row in enumerate(state):
         for c, cell in enumerate(row):
             if cell["number"] > 0:
                 return (r, c)
 
+
 from game import Game
+
 g = Game()
 
 from collections import Counter
+
 results = Counter()
 for _ in range(1000):
     g = Game()

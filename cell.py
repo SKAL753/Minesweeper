@@ -4,6 +4,7 @@ class Cell:
         self.is_revealed = False
         self.is_flagged = False
         self.neighboring_mines = 0
+
     def __str__(self):
         if self.is_flagged:
             return "[⚑]"

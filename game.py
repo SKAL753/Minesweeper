@@ -1,5 +1,5 @@
-from board import Board
 import ui
+from board import Board
 
 SIZE = 9
 MINE_COUNT = 16
@@ -13,11 +13,15 @@ class Game:
 
     def game_sequence(self) -> bool:
         while self.is_running:
-            selected_coordinates = ui.get_input("\nSkriv in två koordinater av formen: 12 | 1 2 | 1,2\n> ", SIZE)
-            selected_action = ui.get_input("\nVill du flagga [f] eller avslöja [r]\n> ", SIZE, "action")
+            selected_coordinates = ui.get_input(
+                "\nSkriv in två koordinater av formen: 12 | 1 2 | 1,2\n> ", SIZE
+            )
+            selected_action = ui.get_input(
+                "\nVill du flagga [f] eller avslöja [r]\n> ", SIZE, "action"
+            )
             row, column = selected_coordinates
             self.make_move(row, column, selected_action == "f")
-    
+
         return self.check_win()
 
     def make_move(self, row: int, column: int, flag: bool) -> None:
@@ -26,11 +30,11 @@ class Game:
         coordinates = (row, column)
         if self.first_move and not flag:
             safe = {
-                    (r, c) 
-                    for r in range(row - 1, row + 2) 
-                    for c in range(column - 1, column + 2) 
-                    if 0 <= r < SIZE and 0 <= c < SIZE
-                }
+                (r, c)
+                for r in range(row - 1, row + 2)
+                for c in range(column - 1, column + 2)
+                if 0 <= r < SIZE and 0 <= c < SIZE
+            }
             self.board.add_mines(safe)
             self.board.count_adjacent_mines()
             self.first_move = False
@@ -73,7 +77,6 @@ class Game:
             self.end_game_win()
         else:
             self.end_game_loss()
-
 
     def check_win(self) -> bool:
         for row in self.board.grid:

@@ -1,23 +1,24 @@
 import ui
 from board import Board
-
-SIZE = 9
-MINE_COUNT = 16
+import settings
 
 
 class Game:
-    def __init__(self):
-        self.board = Board(SIZE, MINE_COUNT)
+    def __init__(self, size: int, difficulty: str = "normal"):
+        self.size = size
+        self.difficulty = difficulty
+        self.mine_count = settings.get_mine_count(self.size, self.difficulty)
+        self.board = Board(size, self.mine_count)
         self.is_running = True
         self.first_move = True
 
     def game_sequence(self) -> bool:
         while self.is_running:
             selected_coordinates = ui.get_input(
-                "\nSkriv in två koordinater av formen: 12 | 1 2 | 1,2\n> ", SIZE
+                "\nSkriv in två koordinater av formen: 12 | 1 2 | 1,2\n> ", self.size
             )
             selected_action = ui.get_input(
-                "\nVill du flagga [f] eller avslöja [r]\n> ", SIZE, "action"
+                "\nVill du flagga [f] eller avslöja [r]\n> ", self.size, "action"
             )
             row, column = selected_coordinates
             self.make_move(row, column, selected_action == "f")
@@ -33,7 +34,7 @@ class Game:
                 (r, c)
                 for r in range(row - 1, row + 2)
                 for c in range(column - 1, column + 2)
-                if 0 <= r < SIZE and 0 <= c < SIZE
+                if 0 <= r < self.size and 0 <= c < self.size
             }
             self.board.add_mines(safe)
             self.board.count_adjacent_mines()
@@ -55,7 +56,7 @@ class Game:
 
     def get_mines_left(self) -> int:
         count = sum(cell.is_flagged for row in self.board.grid for cell in row)
-        return MINE_COUNT - count
+        return self.mine_count - count
 
     def reveal_selected_cell(self, coordinates: tuple[int, int]) -> None:
         row, column = coordinates

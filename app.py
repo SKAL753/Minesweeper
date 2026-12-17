@@ -4,38 +4,42 @@ from game import Game
 
 app = Flask(__name__)
 
-game = Game()
+
+current_game = None
 
 
 def build_state():
     return {
-        "board": game.board.get_board_state(),
-        "mines_left": game.get_mines_left(),
-        "status": game.get_status(),
+        "board": current_game.board.get_board_state(),
+        "mines_left": current_game.get_mines_left(),
+        "status": current_game.get_status(),
     }
 
 
 @app.route("/")
-def home():
+def menu_page():
+    return render_template("menu.html")
+
+
+@app.route("/game")
+def game_page():
     return render_template("index.html")
 
 
-@app.route("/api/ping")
-def test():
-    return jsonify({"ok": True})
-
-
-@app.route("/api/new")
+@app.route("/api/new", methods=["POST"])
 def new_game():
-    global game
-    game = Game()
+    global current_game
+    data = request.get_json()
+    size = data.get("size", 9)
+    difficulty = data.get("difficulty", "normal")
+    current_game = Game(size, difficulty)
     return jsonify(build_state())
 
 
 @app.route("/api/move", methods=["POST"])
 def move():
     data = request.get_json()
-    game.make_move(data["row"], data["column"], data["flag"])
+    current_game.make_move(data["row"], data["column"], data["flag"])
     return jsonify(build_state())
 
 

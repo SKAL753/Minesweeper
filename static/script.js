@@ -1,4 +1,3 @@
-const SIZE = 9;
 const LONG_PRESS_MS = 400;
  
 let flagMode = false;
@@ -17,11 +16,19 @@ const flagButton = document.querySelector("#flag-button");
 const mineCount = document.querySelector("#mine-count");
 const timer = document.querySelector("#timer");
 const message = document.querySelector("#game-message");
+const params = new URLSearchParams(window.location.search);
+let size = Number(params.get("size")) || 9;
+const difficulty = params.get("difficulty") || "normal";
  
 /* ---------- API-lager ---------- */
  
-async function apiNewGame() {
-    const r = await fetch("/api/new");
+async function apiNewGame(size, difficulty) {
+    const r = await fetch("/api/new", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ size, difficulty })
+    });
+
     return r.json();
 }
  
@@ -38,8 +45,11 @@ async function apiMove(row, column, flag) {
  
 function createBoard() {
     gameBoard.innerHTML = "";
-    for (let i = 0; i < SIZE; i++) {
-        for (let j = 0; j < SIZE; j++) {
+
+    gameBoard.style.setProperty("--board-size", size);
+
+    for (let i = 0; i < size; i++) {
+        for (let j = 0; j < size; j++) {
             const el = document.createElement("div");
             el.className = "cell";
             el.dataset.row = i;
@@ -54,7 +64,7 @@ function render() {
  
     state.board.forEach((row, i) => {
         row.forEach((cell, j) => {
-            const el = cells[i * SIZE + j];
+            const el = cells[i * state.board.length + j];
             el.className = "cell";
             el.textContent = "";
             delete el.dataset.number;
@@ -181,11 +191,16 @@ async function startGame() {
     flagMode = false;
     flagButton.classList.remove("active");
     flagButton.setAttribute("aria-pressed", false);
+
     clearInterval(timerId);
-    timerId = null
+    timerId = null;
     seconds = 0;
     timer.textContent = "000";
-    state = await apiNewGame();
+
+    state = await apiNewGame(size);
+
+    size = state.board.length;
+
     createBoard();
     render();
 }

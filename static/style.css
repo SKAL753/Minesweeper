@@ -132,8 +132,8 @@ body {
 
 .board {
     display: grid;
-    grid-template-columns: repeat(9, minmax(0, 1fr));
-    grid-template-rows: repeat(9, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--board-size), minmax(0, 1fr));
+    grid-template-rows: repeat(var(--board-size), minmax(0, 1fr));
     gap: 5px;
     width: 100%;
     aspect-ratio: 1 / 1;
@@ -278,4 +278,72 @@ button:focus-visible {
     .cell {
         border-radius: 7px;
     }
+}
+
+
+/* ---------- Main menu ---------- */
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.menu-options {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.setting {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.setting label {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.setting select {
+    width: 100%;
+    padding: 14px;
+
+    background: var(--tile);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+
+    font-family: inherit;
+    font-size: 15px;
+
+    cursor: pointer;
+}
+
+.setting select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.start-button {
+    width: 100%;
+    padding: 15px;
+
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-control);
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.start-button:hover {
+    background: #394466;
 }

@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minesweeper - Menu</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <main class="game">
+
+        <header class="header">
+            <h1>Minesweeper</h1>
+            <p>Choose your settings and start playing.</p>
+        </header>
+
+        <section class="panel menu">
+
+            <div class="menu-options">
+
+                <div class="setting">
+                    <label for="board-size">Board size</label>
+                    <select id="board-size" name="size">
+                        <option value="9">9 × 9</option>
+                        <option value="12">12 × 12</option>
+                        <option value="16">16 × 16</option>
+                        <option value="20">20 × 20</option>
+                    </select>
+                </div>
+
+                <div class="setting">
+                    <label for="difficulty">Difficulty</label>
+                    <select id="difficulty" name="difficulty">
+                        <option value="easy">Easy</option>
+                        <option value="normal" selected>Normal</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button class="start-button" id="start-button">
+                Start game
+            </button>
+
+        </section>
+
+    </main>
+    <script src="{{ url_for('static', filename='menu.js') }}"></script>
+</body>
+</html>

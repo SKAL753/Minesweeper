@@ -32,9 +32,11 @@ minesweeper/
 ├── ui.py
 │
 ├── templates/
+│   ├── menu.html
 │   └── index.html
 │
 ├── static/
+│   ├── menu.js
 │   ├── style.css
 │   └── script.js
 │
